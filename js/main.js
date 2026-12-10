@@ -64,22 +64,45 @@ if (cookieBanner) {
   });
 }
 
-// Scroll reveal
-const revealTargets = document.querySelectorAll(
-  '.hero-copy, .hero-visual, .section-head, .quote-card, .sobre-visual, .sobre-copy, .product-card, .contact-card'
-);
-revealTargets.forEach(el => el.classList.add('reveal'));
+// ===================================================================
+// EFECTOS AL BAJAR — cada elemento con data-fx="left|right|up" entra
+// desde ese lado cuando aparece en pantalla.
+// ===================================================================
+const fxItems = document.querySelectorAll('[data-fx]');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('in');
-      observer.unobserve(entry.target);
-    }
+function countUp(el) {
+  const target = Number(el.dataset.count);
+  const start = performance.now();
+  const tick = (now) => {
+    const t = Math.max(0, Math.min((now - start) / 1400, 1));
+    el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+if (fxItems.length && !reduceMotion && 'IntersectionObserver' in window) {
+  // Las tarjetas de una misma grilla entran escalonadas
+  document.querySelectorAll('.logo-grid, .product-grid').forEach(grid => {
+    const step = grid.matches('.logo-grid') ? 0.12 : 0.05;
+    Array.from(grid.children).forEach((el, i) => el.style.setProperty('--fx-delay', `${i * step}s`));
   });
-}, { threshold: 0.12 });
+  document.documentElement.classList.add('fx-ready');
 
-revealTargets.forEach(el => observer.observe(el));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      observer.unobserve(target);
+      target.classList.add('in');
+      target.querySelectorAll('[data-count]').forEach(countUp);
+      // Al terminar se saca el atributo para que no frene los efectos de hover
+      setTimeout(() => target.removeAttribute('data-fx'), 1500);
+    });
+  }, { threshold: 0.1 });
+
+  fxItems.forEach(el => observer.observe(el));
+}
 
 // ===================================================================
 // COTIZADOR — wizard de Auto / Moto (3 pasos, termina en WhatsApp)
@@ -267,7 +290,7 @@ if (modal) {
   }
 
   function resetVehicleFields() {
-    fillOptions(marcaSelect, BRANDS[vehicleType], 'Seleccioná la marca');
+    fillOptions(marcaSelect, BRANDS[vehicleType], 'Seleccione la marca');
     marcaOtraWrap.hidden = true;
     marcaOtraInput.value = '';
     modeloWrap.hidden = true;
@@ -285,7 +308,7 @@ if (modal) {
       modeloWrap.hidden = true;
       modeloOtraWrap.hidden = false;
     } else if (models && models.length) {
-      fillOptions(modeloSelect, models, 'Elegí un modelo');
+      fillOptions(modeloSelect, models, 'Seleccione un modelo');
       modeloWrap.hidden = false;
       modeloOtraWrap.hidden = true;
       modeloOtraInput.value = '';
