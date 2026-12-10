@@ -90,18 +90,18 @@ p{ margin:0; }
    HERO + COTIZADOR
 =================================================================== */
 .hero{ position: relative; overflow: hidden; background: var(--navy-900); }
-/* La imagen tiene un dibujo: va al costado del texto y se funde con el azul */
+/* Fondo suave: la imagen va atenuada (opacity) para que se destaque el texto */
 .hero-bg{
   position:absolute; top:0; right: max(0px, calc((100vw - 1440px) / 2)); width: min(62%, 900px); height:100%;
-  object-fit: cover; object-position: 50% 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%);
-  mask-image: linear-gradient(90deg, transparent, #000 22%);
+  object-fit: cover; object-position: 50% 0; opacity: .36;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
+  mask-image: linear-gradient(90deg, transparent, #000 45%);
   animation: hero-zoom 10s ease-out both;
 }
 @media (min-width: 1441px){
   .hero-bg{
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 80%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 22%, #000 80%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%, #000 80%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 45%, #000 80%, transparent);
   }
 }
 @keyframes hero-zoom{ from{ transform: scale(1.06);} to{ transform: scale(1);} }
@@ -390,11 +390,8 @@ p{ margin:0; }
 @media (max-width: 760px){
   .wrap{ padding: 0 18px; }
 
-  .hero-bg{
-    position: static; width: 100%; height: 52vw; max-height: 300px; object-position: 50% 45%;
-    -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent);
-  }
-  .hero-copy{ padding-top: 10px; padding-bottom: 84px; }
+  .hero-bg{ right: 0; width: 100%; object-position: 55% 0; opacity: .15; -webkit-mask-image: none; mask-image: none; }
+  .hero-copy{ padding-top: 40px; padding-bottom: 92px; }
   .hero-lead{ font-size: 1rem; margin-top: 12px; max-width: none; }
   .cotizar{ margin-top: -60px; }
   .quote-picker{ gap: 10px; padding: 14px; }
