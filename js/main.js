@@ -1,5 +1,5 @@
-// TODO: reemplazar por el número real (formato: código país + área + número, sin + ni espacios, ej: 5491123456789)
-const WHATSAPP_NUMBER = '5491100000000';
+// Formato: código país + 9 + área + número, sin + ni espacios
+const WHATSAPP_NUMBER = '5491157001501';
 
 // Todo elemento con data-wa-msg se convierte automáticamente en un link a WhatsApp.
 // Cambiar el número de arriba actualiza TODOS los botones/tarjetas del sitio.
