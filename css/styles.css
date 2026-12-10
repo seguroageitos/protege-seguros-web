@@ -90,12 +90,24 @@ p{ margin:0; }
    HERO + COTIZADOR
 =================================================================== */
 .hero{ position: relative; overflow: hidden; background: var(--navy-900); }
-.hero-bg{ position:absolute; top:0; right:0; width:70%; height:100%; object-fit: cover; object-position: 50% 22%; transform-origin: right; animation: hero-zoom 14s ease-out both; }
-@keyframes hero-zoom{ from{ transform: scale(1.1);} to{ transform: scale(1);} }
-.hero::after{ content:""; position:absolute; inset:0; background: linear-gradient(90deg, var(--navy-900) 31%, rgba(11,28,54,.72) 50%, rgba(11,28,54,.12) 78%); }
+/* La imagen tiene un dibujo: va al costado del texto y se funde con el azul */
+.hero-bg{
+  position:absolute; top:0; right: max(0px, calc((100vw - 1440px) / 2)); width: min(62%, 900px); height:100%;
+  object-fit: cover; object-position: 50% 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%);
+  mask-image: linear-gradient(90deg, transparent, #000 22%);
+  animation: hero-zoom 10s ease-out both;
+}
+@media (min-width: 1441px){
+  .hero-bg{
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 80%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 22%, #000 80%, transparent);
+  }
+}
+@keyframes hero-zoom{ from{ transform: scale(1.06);} to{ transform: scale(1);} }
 .hero-copy{ position: relative; z-index: 1; padding-top: 76px; padding-bottom: 148px; }
 .hero h1{ color: var(--white); font-size: clamp(2rem, 4.2vw, 3.2rem); letter-spacing: -.02em; max-width: 12em; }
-.hero-lead{ margin-top: 18px; font-size: 1.1rem; color: rgba(255,255,255,.88); max-width: 34em; }
+.hero-lead{ margin-top: 18px; font-size: 1.1rem; color: rgba(255,255,255,.88); max-width: min(27em, 38vw); }
 
 .cotizar{ position: relative; z-index: 2; margin-top: -92px; }
 .quote-box{ display:grid; grid-template-columns: .8fr 1.6fr; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); overflow: hidden; }
@@ -378,10 +390,12 @@ p{ margin:0; }
 @media (max-width: 760px){
   .wrap{ padding: 0 18px; }
 
-  .hero-bg{ width: 100%; }
-  .hero::after{ background: linear-gradient(90deg, rgba(11,28,54,.93) 20%, rgba(11,28,54,.66)); }
-  .hero-copy{ padding-top: 40px; padding-bottom: 92px; }
-  .hero-lead{ font-size: 1rem; margin-top: 14px; }
+  .hero-bg{
+    position: static; width: 100%; height: 52vw; max-height: 300px; object-position: 50% 45%;
+    -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent);
+  }
+  .hero-copy{ padding-top: 10px; padding-bottom: 84px; }
+  .hero-lead{ font-size: 1rem; margin-top: 12px; max-width: none; }
   .cotizar{ margin-top: -60px; }
   .quote-picker{ gap: 10px; padding: 14px; }
   .quote-card{ min-height: 98px; padding: 12px 6px; font-size: .92rem; }
