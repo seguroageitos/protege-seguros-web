@@ -170,7 +170,7 @@ p{ margin:0; }
 .productos{ padding: 60px 0 64px; overflow-x: clip; }
 .productos-head{ margin-bottom: 26px; }
 .productos-head p{ margin-top: 8px; color: var(--ink-soft); }
-.product-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.product-grid{ display:grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
 .product-card{
   display:grid; grid-template-columns: 38px 1fr; column-gap: 14px; align-items:center;
   padding: 18px 16px; border: 1px solid var(--ivory-300); border-radius: var(--radius-md);
@@ -183,6 +183,10 @@ p{ margin:0; }
 .product-card p{ margin-top: 3px; font-size: .88rem; line-height:1.4; color: var(--ink-soft); transition: color .25s; }
 .product-card:hover, .product-card:focus-visible{ background-size: 100% 100%; border-color: var(--navy-700); }
 .product-card:is(:hover, :focus-visible) :is(h3, p, .product-icon){ color: var(--white); }
+/* 5 columnas: el ícono va arriba del texto para que entre bien */
+@media (min-width: 981px){
+  .product-card{ grid-template-columns: 1fr; row-gap: 10px; align-items:start; align-content:start; }
+}
 
 /* ===================================================================
    CONTACTO
@@ -340,7 +344,7 @@ p{ margin:0; }
 
 .modal-actions{ display:flex; justify-content:space-between; gap: 14px; margin-top: 30px; }
 .modal-actions .btn{ flex:1; justify-content:center; }
-.modal-actions .btn[hidden]{ display:none; }
+.modal-actions .btn[hidden], .quote-modal [hidden]{ display:none; }
 
 
 /* ===================================================================
@@ -408,7 +412,7 @@ p{ margin:0; }
   /* auto y moto más anchos arriba; los otros 6 en filas de 3 */
   .product-grid{ grid-template-columns: repeat(6, 1fr); gap: 8px; }
   .product-grid > *{ grid-column: span 2; }
-  .product-grid > :nth-child(-n+2){ grid-column: span 3; }
+  .product-grid > :nth-child(-n+2), .product-grid > :nth-last-child(-n+2){ grid-column: span 3; }
   .product-card{ display:flex; flex-direction:column; justify-content:center; gap: 8px; min-height: 104px; padding: 12px 4px; text-align:center; }
   .product-icon svg{ width: 30px; height: 30px; }
   .product-card h3{ font-size: .79rem; font-weight: 600; }

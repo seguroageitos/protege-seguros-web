@@ -67,8 +67,8 @@
     <div class="wrap">
       <h2 data-fx="up">Compañías con las que trabajamos</h2>
       <ul class="logo-grid">
-        <li data-fx="up"><img class="logo-crop" src="assets/logos/rivadavia.webp" alt="Seguros Rivadavia"></li>
         <li data-fx="up"><img src="assets/logos/federacion-patronal.png" alt="Federación Patronal Seguros"></li>
+        <li data-fx="up"><img class="logo-crop" src="assets/logos/rivadavia.webp" alt="Seguros Rivadavia"></li>
         <li data-fx="up"><img src="assets/logos/sancor.svg" alt="Sancor Seguros"></li>
         <li data-fx="up"><img src="assets/logos/barbuss-risk.png" alt="Barbuss Risk"></li>
       </ul>
@@ -98,7 +98,7 @@
     <div class="wrap">
       <div class="productos-head" data-fx="up">
         <h2 class="section-title">Seguros que ofrecemos</h2>
-        <p>Cotice su auto o moto en línea, o consúltenos por WhatsApp por las demás coberturas.</p>
+        <p>Cotice en línea auto, moto, hogar, incendio y embarcaciones, o consúltenos por WhatsApp por las demás coberturas.</p>
       </div>
       <div class="product-grid">
         <a class="product-card" data-fx="left" href="#" data-open-wizard="auto">
@@ -111,10 +111,20 @@
           <div><h3>Moto</h3>
           <p>Coberturas para uso particular o comercial.</p></div>
         </a>
-        <a class="product-card" data-fx="up" href="#" data-wa-msg="Hola! Quiero consultar por un seguro de HOGAR.">
+        <a class="product-card" data-fx="up" href="#" data-open-wizard="hogar">
           <span class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9"/><path d="M9.5 20v-6h5v6"/></svg></span>
           <div><h3>Hogar</h3>
           <p>Incendio, robo, responsabilidad civil y contenidos.</p></div>
+        </a>
+        <a class="product-card" data-fx="up" href="#" data-open-wizard="incendio">
+          <span class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-3.9 0-7-2.8-7-6.6 0-3.1 2-5.3 3.7-7.1.3 1.9 1.2 3.2 2.5 3.9C11.4 7.6 13 4.8 15.6 3c-.3 2.6.5 4.4 1.8 6 1.1 1.4 1.6 3 1.6 4.6C19 17.9 15.9 21 12 21z"/><path d="M12 21c-1.7 0-3-1.3-3-3 0-1.9 1.6-3 3-4.6 1.4 1.6 3 2.7 3 4.6 0 1.7-1.3 3-3 3z"/></svg></span>
+          <div><h3>Incendio</h3>
+          <p>Viviendas, countries y locales comerciales.</p></div>
+        </a>
+        <a class="product-card" data-fx="up" href="#" data-open-wizard="cascos">
+          <span class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M12 4l6 9h-6M11 6 6.5 13H11"/><path d="M3 16h18l-2.2 3.4a1.5 1.5 0 0 1-1.3.6H6.5a1.5 1.5 0 0 1-1.3-.6L3 16z"/></svg></span>
+          <div><h3>Cascos / Embarcaciones</h3>
+          <p>Lanchas, veleros, motos de agua y cruceros.</p></div>
         </a>
         <a class="product-card" data-fx="right" href="#" data-wa-msg="Hola! Quiero consultar por un seguro Integral de Comercio.">
           <span class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h1.6M13.4 7H15M9 11h1.6M13.4 11H15M9 15h1.6M13.4 15H15"/></svg></span>
@@ -195,7 +205,7 @@
   </div>
 </div>
 
-<!-- ===== QUOTE WIZARD MODAL (Auto / Moto) ===== -->
+<!-- ===== QUOTE WIZARD MODAL (Auto / Moto / Hogar / Incendio / Cascos) ===== -->
 <div class="quote-modal" id="quoteModal" aria-hidden="true">
   <div class="quote-modal-backdrop" data-close-modal></div>
   <div class="quote-modal-panel" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
@@ -212,6 +222,8 @@
     <form id="quoteWizardForm" novalidate>
       <!-- STEP 1 -->
       <div class="wizard-step" data-step="1">
+       <!-- Cada bloque se muestra solo para el seguro que se está cotizando -->
+       <div class="type-fields" data-types="auto moto">
         <h4>Datos del vehículo</h4>
         <div class="field">
           <label for="w-marca">Marca</label>
@@ -252,13 +264,103 @@
         </div>
         <div class="check-grid">
           <label class="check"><input type="checkbox" name="garage"><span>¿Se guarda en garage?</span></label>
-          <label class="check"><input type="checkbox" name="gnc"><span>¿Tiene GNC?</span></label>
+          <label class="check" id="w-gnc-wrap"><input type="checkbox" name="gnc"><span>¿Tiene GNC?</span></label>
           <label class="check"><input type="checkbox" name="rastreador"><span>¿Tiene rastreador satelital?</span></label>
         </div>
         <div class="field">
-          <label for="w-localidad">Localidad de guarda</label>
-          <input type="text" id="w-localidad" name="localidad" placeholder="Ej: Villa Ballester, Buenos Aires">
+          <label for="w-localidad">Lugar de guarda (localidad)</label>
+          <input type="text" id="w-localidad" name="localidad" placeholder="Ej: Villa Ballester, Buenos Aires" required>
         </div>
+       </div>
+
+       <div class="type-fields" data-types="hogar" hidden>
+        <h4>Datos de la vivienda</h4>
+        <div class="field">
+          <label for="h-localidad">Localidad</label>
+          <input type="text" id="h-localidad" name="hLocalidad" placeholder="Ej: Villa Ballester, Buenos Aires" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="h-m2">Metros cuadrados</label>
+            <input type="number" id="h-m2" name="hM2" min="10" max="100000" placeholder="Ej: 120" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="h-plantas">Cantidad de plantas</label>
+            <select id="h-plantas" name="hPlantas" required>
+              <option value="" disabled selected>Seleccione</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3 o más</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="h-pileta">¿Tiene pileta?</label>
+          <select id="h-pileta" name="hPileta" required>
+            <option value="" disabled selected>Seleccione</option>
+            <option>Sí</option>
+            <option>No</option>
+          </select>
+        </div>
+       </div>
+
+       <div class="type-fields" data-types="incendio" hidden>
+        <h4>Datos del inmueble</h4>
+        <div class="field">
+          <label for="i-tipo">¿Para qué es?</label>
+          <select id="i-tipo" name="iTipo" required>
+            <option value="" disabled selected>Seleccione</option>
+            <option>Casa</option>
+            <option>Country / barrio cerrado</option>
+            <option>Actividad comercial</option>
+          </select>
+        </div>
+        <div class="field" id="i-actividad-wrap" hidden>
+          <label for="i-actividad">¿Qué actividad comercial?</label>
+          <input type="text" id="i-actividad" name="iActividad" placeholder="Ej: almacén, taller, depósito" required>
+        </div>
+        <div class="field">
+          <label for="i-ubicacion">Ubicación</label>
+          <input type="text" id="i-ubicacion" name="iUbicacion" placeholder="Dirección o localidad" required>
+        </div>
+        <div class="field">
+          <label for="i-m2">Metros cuadrados cubiertos</label>
+          <input type="number" id="i-m2" name="iM2" min="1" max="1000000" placeholder="Ej: 150" inputmode="numeric" required>
+        </div>
+       </div>
+
+       <div class="type-fields" data-types="cascos" hidden>
+        <h4>Datos de la embarcación</h4>
+        <div class="field">
+          <label for="c-tipo">Tipo de embarcación</label>
+          <select id="c-tipo" name="cTipo" required>
+            <option value="" disabled selected>Seleccione</option>
+            <option>Lancha</option>
+            <option>Velero</option>
+            <option>Moto de agua</option>
+            <option>Crucero</option>
+            <option>Otra</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="c-modelo">Marca y modelo</label>
+            <input type="text" id="c-modelo" name="cModelo" placeholder="Ej: Bermuda 190" required>
+          </div>
+          <div class="field">
+            <label for="c-anio">Año</label>
+            <input type="number" id="c-anio" name="cAnio" min="1950" max="2027" placeholder="2018" inputmode="numeric" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="c-motor">Motor (opcional)</label>
+          <input type="text" id="c-motor" name="cMotor" placeholder="Ej: Mercury 115 HP">
+        </div>
+        <div class="field">
+          <label for="c-guarda">Lugar de guarda o amarra</label>
+          <input type="text" id="c-guarda" name="cGuarda" placeholder="Ej: guardería náutica en Tigre" required>
+        </div>
+       </div>
       </div>
 
       <!-- STEP 2 -->

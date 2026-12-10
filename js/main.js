@@ -105,7 +105,8 @@ if (fxItems.length && !reduceMotion && 'IntersectionObserver' in window) {
 }
 
 // ===================================================================
-// COTIZADOR — wizard de Auto / Moto (3 pasos, termina en WhatsApp)
+// COTIZADOR — wizard de Auto / Moto / Hogar / Incendio / Cascos
+// (3 pasos, termina en WhatsApp)
 // ===================================================================
 
 // Listas de marcas separadas por tipo de vehículo (no se mezclan autos y motos).
@@ -266,8 +267,26 @@ if (modal) {
   const modeloOtraWrap = document.getElementById('w-modelo-otra-wrap');
   const modeloOtraInput = document.getElementById('w-modelo-otra');
 
+  const typeBlocks = Array.from(wizardForm.querySelectorAll('.type-fields'));
+  const gncWrap = document.getElementById('w-gnc-wrap');
+  const incTipo = document.getElementById('i-tipo');
+  const incActividadWrap = document.getElementById('i-actividad-wrap');
+
+  // Nombre que aparece en el título y en el mensaje de WhatsApp
+  const TYPE_NAMES = {
+    auto: ['auto', 'AUTO'],
+    moto: ['moto', 'MOTO'],
+    hogar: ['hogar', 'HOGAR'],
+    incendio: ['incendio', 'INCENDIO'],
+    cascos: ['embarcación', 'CASCOS / EMBARCACIONES']
+  };
+
   let currentStep = 1;
   let vehicleType = 'auto';
+
+  incTipo.addEventListener('change', () => {
+    incActividadWrap.hidden = incTipo.value !== 'Actividad comercial';
+  });
 
   function fillOptions(select, values, placeholder) {
     select.innerHTML = '';
@@ -343,33 +362,70 @@ if (modal) {
     if (currentStep === TOTAL_STEPS) buildSummary();
   }
 
+  // Datos cargados según el seguro elegido: [etiqueta, valor]. Se usan para
+  // el resumen del paso 3 y para el mensaje de WhatsApp. Sin valor = se omite.
+  function getRows() {
+    const d = new FormData(wizardForm);
+    const v = (name) => (d.get(name) || '').toString().trim();
+    const siNo = (name) => (d.get(name) ? 'Sí' : 'No');
+    let rows;
+    if (vehicleType === 'auto' || vehicleType === 'moto') {
+      rows = [
+        ['Marca', getMarca()],
+        ['Modelo', getModelo()],
+        ['Año', `${v('anio')}${d.get('es0km') ? ' (0km)' : ''}`],
+        ['Uso', v('uso')],
+        ['Garage', siNo('garage')],
+        vehicleType === 'auto' ? ['GNC', siNo('gnc')] : null,
+        ['Rastreador satelital', siNo('rastreador')],
+        ['Lugar de guarda', v('localidad')],
+      ];
+    } else if (vehicleType === 'hogar') {
+      rows = [
+        ['Localidad', v('hLocalidad')],
+        ['Metros cuadrados', v('hM2') && `${v('hM2')} m²`],
+        ['Plantas', v('hPlantas')],
+        ['Pileta', v('hPileta')],
+      ];
+    } else if (vehicleType === 'incendio') {
+      const comercial = v('iTipo') === 'Actividad comercial';
+      rows = [
+        ['Tipo', v('iTipo')],
+        comercial ? ['Actividad', v('iActividad')] : null,
+        ['Ubicación', v('iUbicacion')],
+        ['Metros cuadrados cubiertos', v('iM2') && `${v('iM2')} m²`],
+      ];
+    } else {
+      rows = [
+        ['Tipo de embarcación', v('cTipo')],
+        ['Marca y modelo', v('cModelo')],
+        ['Año', v('cAnio')],
+        ['Motor', v('cMotor')],
+        ['Lugar de guarda o amarra', v('cGuarda')],
+      ];
+    }
+    rows.push(['Nombre', v('nombre')], ['Teléfono', v('telefono')], ['Email', v('email')]);
+    return rows.filter(r => r && r[1]);
+  }
+
+  const escapeHtml = (s) => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
   function buildSummary() {
-    const data = new FormData(wizardForm);
-    const rows = [
-      ['Vehículo', vehicleType === 'auto' ? 'Auto' : 'Moto'],
-      ['Marca', getMarca() || '-'],
-      ['Año', `${data.get('anio') || '-'}${data.get('es0km') ? ' (0km)' : ''}`],
-      ['Modelo', getModelo()],
-      ['Uso', data.get('uso')],
-      ['Garage', data.get('garage') ? 'Sí' : 'No'],
-      ['GNC', data.get('gnc') ? 'Sí' : 'No'],
-      ['Rastreador satelital', data.get('rastreador') ? 'Sí' : 'No'],
-      ['Localidad de guarda', data.get('localidad') || '-'],
-      ['Nombre', data.get('nombre') || '-'],
-      ['Teléfono', data.get('telefono') || '-'],
-      ['Email', data.get('email') || '-'],
-    ];
-    summaryEl.innerHTML = rows
-      .map(([k, v]) => `<div class="summary-row"><span>${k}</span><strong>${v}</strong></div>`)
+    summaryEl.innerHTML = [['Seguro', TYPE_NAMES[vehicleType][0]], ...getRows()]
+      .map(([k, v]) => `<div class="summary-row"><span>${k}</span><strong>${escapeHtml(v)}</strong></div>`)
       .join('');
   }
 
   function openWizard(type) {
+    if (!TYPE_NAMES[type]) return;
     vehicleType = type;
-    modalVehicleType.textContent = type === 'auto' ? 'auto' : 'moto';
+    modalVehicleType.textContent = TYPE_NAMES[type][0];
     currentStep = 1;
     wizardForm.reset();
-    resetVehicleFields();
+    typeBlocks.forEach(b => { b.hidden = !b.dataset.types.split(' ').includes(type); });
+    gncWrap.hidden = type !== 'auto';
+    incActividadWrap.hidden = true;
+    if (type === 'auto' || type === 'moto') resetVehicleFields();
     updateStepUI();
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
@@ -439,21 +495,10 @@ if (modal) {
     }
 
     // Último paso: arma el mensaje y abre WhatsApp
-    const data = new FormData(wizardForm);
     const lines = [
-      `Hola! Quiero cotizar un seguro de ${vehicleType === 'auto' ? 'AUTO' : 'MOTO'}.`,
-      `Marca: ${getMarca()}`,
-      `Año: ${data.get('anio')}${data.get('es0km') ? ' (0km)' : ''}`,
-      `Modelo: ${getModelo()}`,
-      `Uso: ${data.get('uso')}`,
-      `Garage: ${data.get('garage') ? 'Sí' : 'No'}`,
-      `GNC: ${data.get('gnc') ? 'Sí' : 'No'}`,
-      `Rastreador satelital: ${data.get('rastreador') ? 'Sí' : 'No'}`,
-      data.get('localidad') ? `Localidad de guarda: ${data.get('localidad')}` : null,
-      `Nombre: ${data.get('nombre')}`,
-      `Teléfono: ${data.get('telefono')}`,
-      data.get('email') ? `Email: ${data.get('email')}` : null,
-    ].filter(Boolean);
+      `Hola! Quiero cotizar un seguro de ${TYPE_NAMES[vehicleType][1]}.`,
+      ...getRows().map(([k, v]) => `${k}: ${v}`),
+    ];
 
     const text = encodeURIComponent(lines.join('\n'));
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener');
