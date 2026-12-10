@@ -70,8 +70,6 @@ p{ margin:0; }
 .btn-ghost:hover{ background: var(--navy-800); color: var(--white); }
 .btn-light{ background: var(--white); color: var(--navy-800); }
 .btn-light:hover{ background: var(--silver-100); }
-.btn-outline{ color: var(--white); border-color: rgba(255,255,255,.65); }
-.btn-outline:hover{ background: var(--white); color: var(--navy-800); }
 .btn-small{ padding: 10px 18px; font-size: .88rem; }
 
 /* ===================================================================
@@ -79,10 +77,8 @@ p{ margin:0; }
 =================================================================== */
 .site-header{ position: sticky; top:0; z-index: 100; background: var(--white); border-bottom: 1px solid var(--ivory-300); }
 .header-inner{ display:flex; align-items:center; justify-content: space-between; height: var(--header-h); gap: 24px; }
-.brand{ display:flex; align-items:center; gap:11px; color: var(--navy-800); flex-shrink:0; }
-.brand svg{ width: 34px; height: 39px; }
-.brand-name{ font-size: 1.28rem; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
-.brand-name span{ font-weight: 400; }
+.brand{ flex-shrink:0; }
+.brand img{ width: auto; height: 52px; }
 .main-nav{ display:flex; gap: 32px; margin-left: auto; }
 .main-nav a{ font-size: .95rem; font-weight: 500; color: var(--ink-soft); position: relative; padding: 6px 0; transition: color .25s; }
 .main-nav a::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background: var(--navy-600); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
@@ -94,9 +90,9 @@ p{ margin:0; }
    HERO + COTIZADOR
 =================================================================== */
 .hero{ position: relative; overflow: hidden; background: var(--navy-900); }
-.hero-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit: cover; object-position: 60% 40%; animation: hero-zoom 14s ease-out both; }
+.hero-bg{ position:absolute; top:0; right:0; width:70%; height:100%; object-fit: cover; object-position: 50% 22%; transform-origin: right; animation: hero-zoom 14s ease-out both; }
 @keyframes hero-zoom{ from{ transform: scale(1.1);} to{ transform: scale(1);} }
-.hero::after{ content:""; position:absolute; inset:0; background: linear-gradient(90deg, rgba(11,28,54,.94) 0%, rgba(11,28,54,.8) 42%, rgba(11,28,54,.3) 100%); }
+.hero::after{ content:""; position:absolute; inset:0; background: linear-gradient(90deg, var(--navy-900) 31%, rgba(11,28,54,.72) 50%, rgba(11,28,54,.12) 78%); }
 .hero-copy{ position: relative; z-index: 1; padding-top: 76px; padding-bottom: 148px; }
 .hero h1{ color: var(--white); font-size: clamp(2rem, 4.2vw, 3.2rem); letter-spacing: -.02em; max-width: 12em; }
 .hero-lead{ margin-top: 18px; font-size: 1.1rem; color: rgba(255,255,255,.88); max-width: 34em; }
@@ -218,7 +214,7 @@ p{ margin:0; }
 =================================================================== */
 .site-footer{ background: var(--navy-900); color: rgba(255,255,255,.76); padding: 30px 0 24px; font-size: .88rem; }
 .footer-inner{ display:flex; align-items:center; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; padding-bottom: 20px; }
-.site-footer .brand{ color: var(--white); --brand-check: var(--navy-900); }
+.site-footer .brand img{ filter: brightness(0) invert(1); } /* logo en blanco sobre azul */
 .footer-nav, .footer-legal{ display:flex; gap: 8px 24px; flex-wrap: wrap; }
 .footer-nav a:hover, .footer-legal a:hover{ color: var(--white); text-decoration: underline; }
 .footer-bottom{ display:flex; justify-content: space-between; gap: 10px 32px; flex-wrap:wrap; font-size: .82rem; }
@@ -364,6 +360,7 @@ p{ margin:0; }
 
 @media (max-width: 860px){
   :root{ --header-h: 64px; }
+  .brand img{ height: 46px; }
   .main-nav, .header-cta{ display:none; }
   .nav-toggle{ display:flex; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; min-width: 44px; min-height: 44px; align-items:center; justify-content:center; }
   .nav-toggle span{ width: 22px; height:2px; background: var(--navy-900); }
@@ -375,7 +372,8 @@ p{ margin:0; }
 @media (max-width: 760px){
   .wrap{ padding: 0 18px; }
 
-  .hero::after{ background: rgba(11,28,54,.8); }
+  .hero-bg{ width: 100%; }
+  .hero::after{ background: linear-gradient(90deg, rgba(11,28,54,.93) 20%, rgba(11,28,54,.66)); }
   .hero-copy{ padding-top: 40px; padding-bottom: 92px; }
   .hero-lead{ font-size: 1rem; margin-top: 14px; }
   .cotizar{ margin-top: -60px; }
