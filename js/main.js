@@ -375,14 +375,26 @@ if (modal) {
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     setFabHidden(true);
+    // Así el botón o gesto "atrás" del celular cierra el cotizador y no sale del sitio
+    history.pushState({ cotizador: true }, '');
   }
 
-  function closeWizard() {
+  function hideWizard() {
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     setFabHidden(false);
   }
+
+  function closeWizard() {
+    if (!modal.classList.contains('open')) return;
+    hideWizard();
+    if (history.state?.cotizador) history.back();
+  }
+
+  window.addEventListener('popstate', () => {
+    if (modal.classList.contains('open')) hideWizard();
+  });
 
   document.querySelectorAll('[data-open-wizard]').forEach(el => {
     el.addEventListener('click', (e) => {
