@@ -217,8 +217,8 @@
       <h3 id="quoteModalTitle">Cotización de <span id="modalVehicleType">auto</span></h3>
       <button type="button" class="modal-close" data-close-modal aria-label="Cerrar cotizador">✕</button>
       <div class="modal-progress">
-        <span class="modal-progress-label">Paso <strong id="stepCurrent">1</strong> de 3</span>
-        <div class="modal-progress-bar"><span id="progressFill" style="width:33.3%"></span></div>
+        <span class="modal-progress-label">Paso <strong id="stepCurrent">1</strong> de <span id="stepTotal">2</span></span>
+        <div class="modal-progress-bar"><span id="progressFill" style="width:50%"></span></div>
       </div>
     </div>
 
@@ -368,23 +368,6 @@
 
       <!-- STEP 2 -->
       <div class="wizard-step" data-step="2" hidden>
-        <h4>Datos de contacto</h4>
-        <div class="field">
-          <label for="w-nombre">Nombre y apellido</label>
-          <input type="text" id="w-nombre" name="nombre" required placeholder="Nombre y apellido">
-        </div>
-        <div class="field">
-          <label for="w-telefono">Teléfono</label>
-          <input type="tel" id="w-telefono" name="telefono" required placeholder="11 1234-5678">
-        </div>
-        <div class="field">
-          <label for="w-email">Email (opcional)</label>
-          <input type="email" id="w-email" name="email" placeholder="nombre@email.com">
-        </div>
-      </div>
-
-      <!-- STEP 3 -->
-      <div class="wizard-step" data-step="3" hidden>
         <h4>Revise los datos</h4>
         <div class="summary" id="wizardSummary"></div>
         <p class="quote-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Sus datos se usan solo para preparar la cotización.</p>

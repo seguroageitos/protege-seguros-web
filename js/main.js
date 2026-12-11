@@ -106,7 +106,7 @@ if (fxItems.length && !reduceMotion && 'IntersectionObserver' in window) {
 
 // ===================================================================
 // COTIZADOR — wizard de Auto / Moto / Hogar / Incendio / Cascos
-// (3 pasos, termina en WhatsApp)
+// (2 pasos: datos y revisión; termina en WhatsApp)
 // ===================================================================
 
 // Listas de marcas separadas por tipo de vehículo (no se mezclan autos y motos).
@@ -404,7 +404,6 @@ if (modal) {
         ['Lugar de guarda o amarra', v('cGuarda')],
       ];
     }
-    rows.push(['Nombre', v('nombre')], ['Teléfono', v('telefono')], ['Email', v('email')]);
     return rows.filter(r => r && r[1]);
   }
 
